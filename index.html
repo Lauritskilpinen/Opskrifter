@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffbef">
+  <meta name="description" content="35 opskrifter fra håndskrevne sider, opskriftskort og udklip. Find en ret, tilpas mængderne og saml din indkøbsliste.">
+  <title>Kogebogen</title>
+  <link rel="icon" href="assets/bog.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/bog-180.png">
+  <link rel="preload" href="assets/skrift/fraunces.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/skrift/dm.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="stil.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script defer src="opskrifter.js"></script>
+  <script defer src="maengder.js"></script>
+  <script defer src="kogebog.js"></script>
+</head>
+<body>
+  <a class="skip" href="#indhold">Gå til indhold</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#/" data-home><img alt="" width="43" height="39" src="assets/bog.svg">Kogebogen</a>
+      <nav aria-label="Hovedmenu">
+        <a href="#/" data-home data-section="all">Opskrifter</a>
+        <a href="#/favoritter" data-section="favs"><i data-icon="heart"></i>Favoritter</a>
+        <a href="#/indkoeb" data-section="list"><i data-icon="basket"></i>Indkøbsliste<span id="basket-count" hidden></span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="indhold" tabindex="-1">
+    <section id="browse" hidden>
+      <div class="cover">
+        <div class="wrap spread">
+          <img class="drawing left" src="assets/tomater.webp" width="645" height="449" alt="">
+          <div class="cover-text">
+            <h1 id="cover-title">Hvad skal vi lave?</h1>
+            <form class="search" role="search" aria-label="Find opskrifter">
+              <i data-icon="search"></i>
+              <input aria-label="Søg på ret eller ingrediens" type="search" placeholder="Søg på ret eller ingrediens…" autocapitalize="off" autocomplete="off" enterkeyhint="search" id="query">
+              <button type="button" class="icon-button" id="clear" hidden aria-label="Ryd søgning"><i data-icon="x"></i></button>
+            </form>
+          </div>
+          <img class="drawing right" src="assets/skaal.webp" width="680" height="492" alt="">
+        </div>
+      </div>
+      <div class="wrap shelf">
+        <div class="tools">
+          <div id="categories" role="group" aria-label="Kategorier"></div>
+          <div class="tool-actions">
+            <button type="button" id="filter" class="text-btn" aria-haspopup="dialog"><i data-icon="sliders"></i><span>Filtre</span></button>
+            <span class="sep"></span>
+            <button type="button" id="shuffle" class="text-btn"><i data-icon="dice"></i><span>Overrask mig</span></button>
+          </div>
+        </div>
+        <div class="info" id="results-info" hidden></div>
+        <div id="catalog"></div>
+        <div class="sr" id="result-count" role="status"></div>
+      </div>
+    </section>
+    <section class="wrap" id="page" hidden></section>
+  </main>
+  <noscript>Slå JavaScript til for at åbne kogebogen.</noscript>
+  <footer>
+    <div class="wrap footer-inner">
+      <button class="text-btn" id="about">Om opskrifterne</button>
+      <button class="text-btn" id="top">Til toppen <i data-icon="up"></i></button>
+    </div>
+  </footer>
+  <dialog id="panel" aria-labelledby="dialog-title"></dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

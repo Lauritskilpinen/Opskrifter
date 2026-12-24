@@ -1,0 +1,15 @@
+{
+  "name": "Kogebogen",
+  "short_name": "Kogebogen",
+  "lang": "da",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffbef",
+  "theme_color": "#fffbef",
+  "icons": [
+    {"src": "assets/bog-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/bog-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/bog.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}
