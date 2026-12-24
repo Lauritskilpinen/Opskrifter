@@ -1,9 +1,10 @@
 // En hel version skal ligge klar, før den bliver brugt offline.
 importScripts("./opskrifter.js");
 const prefix = "kogebog:" + self.registration.scope + ":";
-const version = prefix + "1";
+const version = prefix + "2";
 const paths = ["./","./index.html","./stil.css","./kogebog.js","./opskrifter.js","./maengder.js",
-  "./manifest.webmanifest","./assets/bog.svg","./assets/tomater.webp","./assets/skaal.webp",
+  "./raavarer.js","./koeleskab.js","./tidsplan.js","./menu.js","./koekken.css","./ure.css","./ure.js",
+  "./manifest.webmanifest","./assets/bog.svg","./assets/tomater.webp","./assets/skaal.webp","./assets/koekkenur.mp3",
   "./assets/bog-180.png","./assets/bog-192.png","./assets/bog-512.png",
   "./assets/skrift/dm.woff","./assets/skrift/dm-fed.woff","./assets/skrift/fraunces.woff",
   ...recipes.map(r=>"./assets/mad/"+r.id+".webp")];

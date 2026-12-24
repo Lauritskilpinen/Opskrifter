@@ -1,0 +1,124 @@
+/* Tryk på selve tidsangivelsen, både i opskriften og i trinvisningen. */
+.ur-tid {
+  color:var(--blue);
+  font-weight:700;
+  border-radius:.28em;
+  white-space:nowrap;
+  text-decoration:underline;
+  text-decoration-color:#8b9ed2;
+  text-underline-offset:.18em;
+  text-decoration-thickness:1px;
+  position:relative;
+  max-width:100%;
+}
+.ur-tid svg{display:inline-block;width:1em;height:1em;vertical-align:-.13em;margin-right:.16em}
+.ur-tid::after{content:"";position:absolute;inset:-.34em -.1em}
+.ur-tid:active{background:var(--pale)}
+@media(hover:hover){
+  .ur-tid:hover{text-decoration-color:var(--blue);background:var(--pale)}
+  .ur-valg button:hover{background:var(--pale)}
+  .ur-vis:hover{background:var(--deep)}
+}
+
+/* Bjælken er kun flydende uden for trinvisningen. */
+body>.ur-dock {
+  position:fixed;
+  bottom:max(14px,env(safe-area-inset-bottom));
+  right:clamp(14px,3vw,40px);
+  max-width:calc(100% - 28px);
+  z-index:3;
+}
+.ur-vis {
+  display:grid;
+  grid-template-columns:auto auto 1fr auto;
+  align-items:center;
+  gap:3px 9px;
+  background:var(--blue);
+  color:white;
+  border-radius:14px;
+  padding:10px 15px;
+  min-height:48px;
+  text-align:left;
+  font-size:1rem;
+  line-height:1.16;
+  width:clamp(242px,75vw,275px);
+  max-width:100%;
+}
+body>.ur-dock .ur-vis{box-shadow:0 3px 14px rgb(11 34 85 / .18)}
+.ur-vis b,.ur-vis [role=timer]{white-space:nowrap}
+.ur-vis [role=timer],.ur-nu b{font-variant-numeric:tabular-nums;font-weight:700}
+.ur-vis [role=timer]{font-size:1.12rem;text-align:right}
+.ur-vis small {
+  grid-column:1/-1;
+  font-size:.8rem;
+  line-height:1.25;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:#e4ebff;
+}
+.ur-dock.ur-klar .ur-vis{background:var(--paper);color:var(--deep);box-shadow:inset 0 0 0 2px var(--blue),0 3px 14px rgb(11 34 85 / .14)}
+.ur-klar .ur-vis small{color:var(--ink);font-weight:700}
+.cooking .ur-dock{flex:none;padding:0 32px 10px}
+.cooking .ur-vis {
+  background:var(--pale);
+  color:var(--blue);
+  width:100%;
+  border-radius:10px;
+}
+.cooking .ur-vis small{color:var(--muted)}
+.cooking .ur-klar .ur-vis{box-shadow:inset 0 0 0 2px var(--blue)}
+@media screen {
+  body:has(>.ur-dock:not([hidden])) footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  body:has(>.ur-dock:not([hidden])) .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+  html:has(body>.ur-dock:not([hidden])){scroll-padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+}
+
+/* Et samlet overblik, også når to retter er i gang. */
+#ur-panel {background:#fff;overflow-wrap:anywhere;overscroll-behavior:contain}
+#ur-panel .dialog-heading{margin-bottom:8px}
+.ur-knap{display:flex;align-items:center;gap:14px;margin:12px 0 18px}
+#ur-lyd{flex:none;padding:10px 15px;border:1px solid var(--blue);font-weight:700;color:var(--blue);font-size:.96rem;min-height:44px;border-radius:26px}
+#ur-lyd[aria-pressed=true]{color:white;background:var(--blue)}
+#ur-besked{color:var(--muted);font-size:.89rem;line-height:1.35}
+.ur-row{border-top:1px solid var(--line);padding-top:20px}
+.ur-row+.ur-row{margin-top:20px}
+.ur-row h3{font-size:1.16rem}
+.ur-row p{margin:4px 0 10px;font-size:.92rem;color:var(--muted);line-height:1.4}
+.ur-nu{display:flex;align-items:baseline;gap:6px 12px;color:var(--blue);flex-wrap:wrap}
+.ur-nu b{font-size:2rem;line-height:1.2;letter-spacing:-.03em}
+.ur-nu span{font-size:.95rem;font-weight:700}
+.ur-linje{margin:9px 0 13px;background:var(--pale);height:4px;border-radius:4px}
+.ur-linje i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.ur-klar .ur-nu span{background:var(--paper);color:var(--deep);padding:4px 7px;border-radius:4px}
+.ur-valg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ur-valg button{font-size:.96rem;line-height:1.3;min-height:44px;font-weight:700;color:var(--blue);padding:8px 16px;border:1px solid var(--line);border-radius:24px}
+.ur-valg button:first-child{border-color:var(--blue)}
+.ur-valg [data-ur-action=stop]{margin-left:auto;color:var(--muted);border-color:transparent;padding-inline:8px}
+@media(min-width:596px){
+  .cooking .ur-vis{grid-template-columns:auto auto 1fr auto auto}
+  .cooking .ur-vis small{grid-column:3;grid-row:1;text-align:right;padding-right:4px}
+}
+@media(max-width:595px){
+  body>.ur-dock{left:0;right:0;margin-inline:auto;width:max-content}
+  .cooking .ur-dock{padding:0 20px 10px}
+}
+@media(max-width:370px){
+  .ur-vis{width:274px;column-gap:7px;padding:9px 11px}
+  .ur-vis small{font-size:.78rem}
+  .ur-valg button{padding-inline:11px;font-size:.9rem}
+  .ur-valg{gap:5px}
+}
+@media(max-height:460px){
+  dialog.cooking[open]:has(>.ur-dock:not([hidden])){height:96dvh;max-height:96dvh}
+  .cooking:has(>.ur-dock:not([hidden])) .dialog-heading{padding-top:max(12px,env(safe-area-inset-top))}
+  .cooking:has(>.ur-dock:not([hidden])) .cook-main{padding-block:12px}
+  .cooking:has(>.ur-dock:not([hidden])) .cook-actions{padding-block:8px max(8px,env(safe-area-inset-bottom))}
+  .cooking .ur-dock{padding-bottom:4px}
+  .cooking .ur-vis{min-height:40px;padding-block:6px}
+  .cooking .ur-vis small{display:none}
+}
+@media print{
+  .ur-dock,#ur-panel,.ur-tid svg{display:none!important}
+  #steps .ur-tid{display:inline!important;font:inherit;color:inherit;text-decoration:none;white-space:normal}
+}

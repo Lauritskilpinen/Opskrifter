@@ -11,9 +11,16 @@
   <link rel="preload" href="assets/skrift/fraunces.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/skrift/dm.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="stil.css">
+  <link rel="stylesheet" href="koekken.css">
+  <link rel="stylesheet" href="ure.css">
   <link rel="manifest" href="manifest.webmanifest">
   <script defer src="opskrifter.js"></script>
   <script defer src="maengder.js"></script>
+  <script defer src="raavarer.js"></script>
+  <script defer src="koeleskab.js"></script>
+  <script defer src="tidsplan.js"></script>
+  <script defer src="menu.js"></script>
+  <script defer src="ure.js"></script>
   <script defer src="kogebog.js"></script>
 </head>
 <body>
@@ -40,6 +47,10 @@
               <input aria-label="Søg på ret eller ingrediens" type="search" placeholder="Søg på ret eller ingrediens…" autocapitalize="off" autocomplete="off" enterkeyhint="search" id="query">
               <button type="button" class="icon-button" id="clear" hidden aria-label="Ryd søgning"><i data-icon="x"></i></button>
             </form>
+            <div class="shortcuts">
+              <a class="text-btn" href="#/koeleskab"><i data-icon="fridge"></i>Tøm køleskabet</a>
+              <a class="text-btn" href="#/menu"><i data-icon="serve"></i>Planlæg måltidet</a>
+            </div>
           </div>
           <img class="drawing right" src="assets/skaal.webp" width="680" height="492" alt="">
         </div>
