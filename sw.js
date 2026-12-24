@@ -1,7 +1,7 @@
 // En hel version skal ligge klar, før den bliver brugt offline.
 importScripts("./opskrifter.js");
 const prefix = "kogebog:" + self.registration.scope + ":";
-const version = prefix + "4";
+const version = prefix + "5";
 const paths = ["./","./index.html","./stil.css","./kogebog.js","./opskrifter.js","./maengder.js",
   "./raavarer.js","./koeleskab.js","./tidsplan.js","./menu.js","./koekken.css","./ure.css","./ure.js",
   "./manifest.webmanifest","./assets/bog.svg","./assets/koekkenur.mp3","./samling.css",

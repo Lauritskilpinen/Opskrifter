@@ -9,18 +9,17 @@
 .cover .left{margin:0;transform:rotate(-4deg)}
 .cover .right{margin:0;width:95%;transform:rotate(3deg)}
 #cover-title{margin:0;font-size:clamp(42px,4.7vw,72px);line-height:1.07}
-.byline{margin:11px 0 18px;font-size:1.055rem;display:flex;align-items:center;justify-content:center;gap:12px}
-.byline a{font-size:.96em;display:inline-flex;align-items:center;gap:6px;min-height:34px;color:var(--blue);font-weight:700}
-.byline .icon,.paper-link .icon{width:1.13em;height:1.13em}
+.byline{margin:11px 0 18px;font-size:1.055rem}
+.paper-link .icon{width:1.13em;height:1.13em}
 .book-links{display:flex;align-items:center;gap:28px}
 .prose .text-btn{min-height:30px}
 @media (max-width:990px){
   #cover-title{font-size:5.25vw}
-  .byline{font-size:.94rem;gap:8px;margin-block:8px 14px}
+  .byline{font-size:.94rem;margin-block:8px 14px}
 }
 @media (max-width:840px){
-  .byline span{display:none}
-  .byline{margin-block:8px 11px}
+  .byline{display:none}
+  #cover-title{margin-bottom:22px}
 }
 @media (max-width:740px){
   #cover-title{font-size:5.87vw}
@@ -35,12 +34,10 @@
   .mast .brand{font-size:clamp(19px,5.55vw,27px);gap:6px}
   .mast .brand img{width:clamp(25px,7.8vw,36px)}
   .cover .spread{padding-top:21px}
-  .cover .drawing{width:17vw;top:24px}
+  .cover .drawing{width:17vw;top:calc(21px - 2vw)}
   .cover .left{left:-3.3vw}
-  .cover .right{right:-3.45vw;top:27px}
+  .cover .right{right:-3.45vw;top:calc(21px - 1.25vw)}
   #cover-title{font-size:7.45vw}
-  .byline{margin:7px 0 11px}
-  .byline a{min-height:36px;font-size:.9rem}
   footer .text-btn{font-size:.85rem;gap:4px}
 }
 @media (max-width:375px){
@@ -93,7 +90,7 @@
 .clipping img{width:62%;margin:6% 3% 1%;transform:rotate(-3deg)}
 .clipping .paper-link{position:absolute;bottom:9%;right:7%}
 @media (hover:hover){
-  .byline a:hover,.paper-link:hover{text-decoration:underline;text-underline-offset:.24em}
+  .paper-link:hover{text-decoration:underline;text-underline-offset:.24em}
   .story-copy a:hover{color:var(--deep);text-decoration-thickness:2px}
   .leaf:hover{transform:translateY(-5px) rotate(-4deg)}
   .clipping:hover{transform:translateY(-5px) rotate(4deg)}
@@ -117,7 +114,7 @@
 @media print{
   .mast{display:block!important;background:none}
   .mast-inner{height:auto;margin:0 auto 12pt}
-  .mast nav,.brand img,.book-links,.byline a,.shortcuts,.tools,.paper-link,.ink:after{display:none!important}
+  .mast nav,.brand img,.book-links,.shortcuts,.tools,.paper-link,.ink:after{display:none!important}
   .mast .brand{font-size:12pt}
   .story-spread{display:block}
   .keepsakes{max-width:230pt;margin:18pt auto}
