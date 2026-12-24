@@ -114,7 +114,6 @@ const Ure = (() => {
       try { localStorage.setItem(key,JSON.stringify([...aktive])) } catch { /* Virker også uden lokalt lager. */ }
     }
 
-    const panel = document.getElementById("panel");
     const dialog = document.createElement("dialog");
     dialog.id="ur-panel";
     dialog.setAttribute("aria-labelledby","ur-title");
@@ -153,23 +152,13 @@ const Ure = (() => {
     }
     lyd.onclick=()=>saetLyd(!lydTil);
 
-    // En åben modaldialog blokerer betjening af alt udenfor den.
-    // Flyt den samme bjælke ind i trinvisningen over navigationsknapperne.
     const dock = document.createElement("div");
     dock.className="ur-dock";
     dock.hidden=true;
     dock.innerHTML=`<button type="button" aria-haspopup="dialog" aria-controls="ur-panel" class="ur-vis">
         ${svg("ur")}<b></b><span role="timer"></span>${svg("op")}
         <small></small></button><span class="sr" role="status"></span>`;
-    function placér() {
-      const nav = panel?.querySelector(".cook-actions");
-      if (panel?.open && panel.classList.contains("cooking") && nav) {
-        if (nav.previousElementSibling!==dock) nav.before(dock);
-      } else if (dock.parentElement!==document.body) document.body.append(dock);
-    }
-    if (panel) new MutationObserver(placér).observe(panel,{childList:true,attributes:true,attributeFilter:["open","class"]});
-    placér();
-
+    document.body.append(dock);
     const count = dock.querySelector("b"), next = dock.querySelector('[role="timer"]'), note = dock.querySelector("small");
     let tick, færdige = new Set();
     function besked(text) {

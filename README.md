@@ -5,12 +5,11 @@ En dansk kogebog med 35 opskrifter fra en håndskrevet bog, opskriftskort og udk
 ## I køkkenet
 
 - **[Tøm køleskabet](https://lauritskilpinen.github.io/Opskrifter/#/koeleskab)** matcher 134 råvarer med de 35 opskrifter. Giv én råvare en stjerne for at bruge den først. Åbn listen over manglende varer under en ret, og tjek selv, om mængderne rækker.
-- **[Planlæg måltidet](https://lauritskilpinen.github.io/Opskrifter/#/menu)** regner baglæns fra spisetid for én kok og én ovn. Vælg op til fire af 25 retter, eller prøv [suppe med knækbrød kl. 18.30](https://lauritskilpinen.github.io/Opskrifter/#/menu?kl=18:30&retter=marokkansk-suppe,knaekbroed). Planen gælder grundportioner og medregner bl.a. afkøling og bagning i flere hold. Tiderne er vejledende. Et delt link indeholder kun tidspunkt og retter.
+- **[Planlæg måltidet](https://lauritskilpinen.github.io/Opskrifter/#/menu)** regner baglæns fra spisetid for én kok og én ovn. Vælg op til fire af 25 retter, eller prøv [suppe med knækbrød kl. 18.30](https://lauritskilpinen.github.io/Opskrifter/#/menu?kl=18:30&retter=marokkansk-suppe,knaekbroed). Planen gælder grundportioner og medregner bl.a. afkøling og bagning i flere hold. Tiderne er vejledende. Tryk på en aktivitet for at gå direkte til det markerede punkt i den fulde opskrift. Et delt link indeholder kun tidspunkt og retter.
 - **Køkkenure** starter ved et tryk på en understreget tid, fx i [risruder med fars](https://lauritskilpinen.github.io/Opskrifter/#/opskrift/risruder). Ved 15–20 min. giver uret et første tjek efter 15 min. Du kan lægge de sidste fem minutter til. Tryk på bjælken for at se alle ure og slå lyd til. Hold siden åben og synlig. En lukket side eller låst telefon kan ikke give pålidelige påmindelser. Urene bevarer deres sluttid ved genindlæsning, mens lyd skal slås til igen.
 
 - Skift antal personer eller portioner med plus og minus.
 - Sæt flueben ved de varer, du har i forvejen. Resten kan føjes til indkøbslisten, som også kan rumme dine egne varer.
-- Åbn **Vis trin for trin** for at følge opskriften i stort format. Hvis browseren understøtter det, holdes skærmen tændt.
 - Gem favoritter med hjertet. Favoritter, indkøb, valgte råvarer, menu og ure gemmes lokalt i browseren.
 - Brug **Del** eller **Udskriv** ved en opskrift. Siden kan føjes til telefonens hjemmeskærm og fungerer offline efter en fuld første indlæsning i en browser, der understøtter service workers.
 

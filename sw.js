@@ -1,7 +1,7 @@
 // En hel version skal ligge klar, før den bliver brugt offline.
 importScripts("./opskrifter.js");
 const prefix = "kogebog:" + self.registration.scope + ":";
-const version = prefix + "2";
+const version = prefix + "3";
 const paths = ["./","./index.html","./stil.css","./kogebog.js","./opskrifter.js","./maengder.js",
   "./raavarer.js","./koeleskab.js","./tidsplan.js","./menu.js","./koekken.css","./ure.css","./ure.js",
   "./manifest.webmanifest","./assets/bog.svg","./assets/tomater.webp","./assets/skaal.webp","./assets/koekkenur.mp3",
@@ -9,7 +9,8 @@ const paths = ["./","./index.html","./stil.css","./kogebog.js","./opskrifter.js"
   "./assets/skrift/dm.woff","./assets/skrift/dm-fed.woff","./assets/skrift/fraunces.woff",
   ...recipes.map(r=>"./assets/mad/"+r.id+".webp")];
 self.addEventListener("install",event=>{
-  event.waitUntil(caches.open(version).then(cache=>cache.addAll(paths.map(path=>new Request(path,{cache:"reload"})))));
+  event.waitUntil(caches.open(version).then(cache=>cache.addAll(paths.map(path=>new Request(path,{cache:"reload"}))))
+    .then(()=>self.skipWaiting()));
 });
 self.addEventListener("activate",event=>{
   event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==version).map(k=>caches.delete(k))))

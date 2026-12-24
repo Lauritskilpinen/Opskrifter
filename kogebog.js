@@ -21,7 +21,6 @@ const paths = {
   copy:"M10 8h9q2 0 2 2v10q0 2-2 2h-9q-2 0-2-2V10q0-2 2-2ZM15 4V3a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v10q0 2 2 2h1",
   share:"M12 15V2m-5 5 5-5 5 5M6 10H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2",
   print:"M6 9V3h12v6M6 17H4q-2 0-2-2v-4q0-2 2-2h16q2 0 2 2v4q0 2-2 2h-2M6 14h12v7H6zM17.5 12h1",
-  book:"M12 6C10 4 5 3 2 4v15c3-1 8 0 10 2 2-2 7-3 10-2V4c-3-1-8 0-10 2Zm0 0v15",
   dice:"M6 4.7 16 2a2.8 2.8 0 0 1 3.4 2l2.7 10a2.8 2.8 0 0 1-2 3.5L9 20.5a2.8 2.8 0 0 1-3.5-2l-2.7-10A3.1 3.1 0 0 1 5 4.96Z",
   info:"M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 16.3v-5m0-3.6v.2",
   grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
@@ -198,6 +197,7 @@ function openPanel(title,body,kind=""){
   if(!panel.open)panel.showModal();
   panel.scrollTop=0;
 }
+panel.addEventListener("close",()=>{panel.className="";panel.innerHTML=""});
 panel.addEventListener("click",e=>{
   if(e.target.closest("[data-close]"))panel.close();
   if(e.target===panel){
@@ -236,12 +236,12 @@ function factorStep(r){
 function quantities(r,factor) {
   return r.ingredients.map(group=>({heading:group.heading,items:group.items.map(item=>Maengde.vare(item,factor))}));
 }
-function ingredients(r, f, selected, interactive=true){
+function ingredients(r, f, selected){
   let i=0;
   return quantities(r,f).map(g=>
     (g.heading?`<h3>${esc(g.heading)}</h3>`:"")+g.items.map(item=>{
       const id=i++;
-      return interactive?`<label class="tick line"><input type="checkbox" data-got="${id}" ${selected.has(id)?"checked":""}><span>${esc(item)}</span></label>`:`<p>${esc(item)}</p>`;
+      return `<label class="tick line"><input type="checkbox" data-got="${id}" ${selected.has(id)?"checked":""}><span>${esc(item)}</span></label>`;
     }).join("")
   ).join("");
 }
@@ -273,10 +273,7 @@ function displayRecipe(r){
           ${oven?`<span>${icon("oven")}${oven}</span>`:""}
         </div>
         ${r.missing?`<p class="annotation">${icon("info")}<span>${esc(r.missing)}</span></p>`:""}
-        <div class="recipe-actions">
-          ${r.steps.length?`<button class="btn" id="cook">${icon("book")}Vis trin for trin</button>`:""}
-          ${Tidsplan.kan(r)?`<button class="text-btn" id="plan-dish">${icon("serve")}${Menu.indgaar(r)?"Se tidsplan":"Planlæg spisetid"}</button>`:""}
-        </div>
+        ${Tidsplan.kan(r)?`<button class="text-btn" id="plan-dish">${icon("serve")}${Menu.indgaar(r)?"Se tidsplan":"Planlæg spisetid"}</button>`:""}
       </div>
     </div>
     <div class="columns">
@@ -305,7 +302,6 @@ function displayRecipe(r){
   </div>`;
   updateRecipe();
   if($("#plan-dish"))$("#plan-dish").onclick=()=>Menu.tilfoej(r);
-  if($("#cook"))$("#cook").onclick=()=>startCooking(r);
   $("#uncheck").onclick=()=>{alreadyHave(r).clear();updateRecipe()};
   $("#add-items").onclick=()=>addRecipe(r);
   $("#ingredients").onchange=e=>{
@@ -329,7 +325,12 @@ function updateRecipe(){
   $('[data-change="-1"]').disabled=factor<=factorStep(r)+1e-8;
   $('[data-change="1"]').disabled=factor>=5-1e-8;
   $("#ingredients").innerHTML=ingredients(r,factor,alreadyHave(r));
-  if($("#steps"))$("#steps").innerHTML=r.steps.map((_,i)=>`<li>${Ure.tekst(r,i,Maengde.trin(r,i,factor))}</li>`).join("");
+  if($("#steps")){
+    const selected=Number(new URLSearchParams(location.hash.split("?")[1]).get("trin"));
+    $("#steps").innerHTML=r.steps.map((_,i)=>
+      `<li${i+1===selected?' aria-current="step" tabindex="-1"':""}>${Ure.tekst(r,i,Maengde.trin(r,i,factor))}</li>`
+    ).join("");
+  }
   changeBasketAction(r);
 }
 function changeBasketAction(r) {
@@ -341,49 +342,6 @@ function changeBasketAction(r) {
   $("#add-items").disabled=total===count;
   $("#add-items span").textContent=has?"Opdater indkøbsliste":"Føj til indkøbsliste";
   $("#basket-hint").textContent=total===count?"Du har krydset alle varer af.":count?"Kun varer uden flueben kommer med.":"Sæt flueben ved det, du allerede har.";
-}
-
-// Trinvisning med store trykflader. Kun denne visning anmoder om vågen skærm.
-let wake=null;
-async function requestWake(){
-  if(!panel.open||!panel.classList.contains("cooking")||!navigator.wakeLock)return;
-  try {
-    const lock=await navigator.wakeLock.request("screen");
-    if(!panel.open||!panel.classList.contains("cooking")){lock.release();return}
-    wake=lock;
-    const label=$("#wake-label");
-    if(label)label.hidden=false;
-    lock.addEventListener("release",()=>{if(label)label.hidden=true;});
-  }catch{}
-}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestWake()});
-panel.addEventListener("close",()=>{wake?.release().catch(()=>{});wake=null;panel.className="";panel.innerHTML=""});
-function startCooking(r,index=0,scale=factor) {
-  const steps=r.steps.map((_,i)=>Maengde.trin(r,i,scale));
-  if(r.suggestion)steps.push(r.suggestion);
-  openPanel(r.title,`<div class="cook-main">
-    <div id="progress"></div><div id="instruction" aria-live="polite"></div>
-    <details id="cook-items"><summary>Ingredienser · ${esc(Maengde.udbytte(r.yield,scale))}</summary>${ingredients(r,scale,new Set(),false)}</details>
-    <p id="wake-label" class="hint" hidden>Skærmen holdes tændt, mens du følger trinene.</p>
-    </div><div class="cook-actions"><button class="btn secondary" id="prev">${icon("back")}Forrige</button><button class="btn" id="next"></button></div>`,"cooking");
-  const show=()=>{
-    $("#cook-items").open=false;
-    $(".cook-main").scrollTop=0;
-    $("#progress").innerHTML=steps.map((_,i)=>`<i class="${i<=index?"passed":""}"></i>`).join("");
-    $("#instruction").innerHTML=`<strong>Trin ${index+1} af ${steps.length}${index>=r.steps.length?" · Forslag":""}</strong>
-      <p>${Ure.tekst(r,index,steps[index])}</p>${r.missing?`<small>${esc(r.missing)}</small>`:""}`;
-    $("#prev").disabled=!index;
-    $("#next").innerHTML=index===steps.length-1?"Afslut"+icon("done"):"Næste"+icon("go");
-  };
-  $("#prev").onclick=()=>{if(index){index--;show()}};
-  $("#next").onclick=()=>{if(index+1===steps.length)panel.close();else{index++;show()}};
-  panel.onkeydown=e=>{
-    if(!panel.classList.contains("cooking"))return;
-    if(e.key==="ArrowLeft")$("#prev").click();
-    if(e.key==="ArrowRight")$("#next").click();
-  };
-  show();
-  requestWake();
 }
 
 async function share(title, text, isUrl=false) {
@@ -518,8 +476,10 @@ function route() {
   else buildBrowse(new URLSearchParams(query));
   const title=fridge?"Tøm køleskabet":menu?"Planlæg måltidet":list?"Indkøbsliste":current?.title||(isFavs?"Favoritter":"Opskrifter");
   document.title=title+" · Kogebogen";
-  $("#indhold").focus({preventScroll:true});
-  window.scrollTo(0,history.state?.pos||0);
+  const step=current && $('#steps [aria-current="step"]');
+  (step||$("#indhold")).focus({preventScroll:true});
+  if(step && history.state?.pos==null)step.scrollIntoView({block:"center"});
+  else window.scrollTo(0,history.state?.pos||0);
   tally();
 }
 window.addEventListener("popstate",route);

@@ -232,8 +232,8 @@ footer .text-btn{font-size:.95rem}
 
 /* Opskrift */
 .detail{max-width:1070px;margin:0 auto}
-.detail-bar,.detail-actions,.details-meta,.heading-row,.purchase,.dialog-actions,.dialog-heading,.cook-actions{display:flex;align-items:center}
-.detail-bar,.heading-row,.purchase,.dialog-actions,.dialog-heading,.cook-actions{justify-content:space-between;gap:14px}
+.detail-bar,.detail-actions,.details-meta,.heading-row,.purchase,.dialog-actions,.dialog-heading{display:flex;align-items:center}
+.detail-bar,.heading-row,.purchase,.dialog-actions,.dialog-heading{justify-content:space-between;gap:14px}
 .detail-bar{padding:21px 0}
 .detail-actions{gap:25px}
 .detail-lead{display:grid;grid-template-columns:42% 1fr;gap:clamp(34px,5vw,74px);align-items:center}
@@ -242,7 +242,7 @@ footer .text-btn{font-size:.95rem}
 .details-meta{flex-wrap:wrap;gap:10px 24px;color:var(--muted);font-size:1.04rem;margin-top:22px}
 .details-meta>span{gap:8px}
 .details-meta .icon{width:20px;height:20px}
-.detail-intro .btn{margin-top:27px}
+#plan-dish{margin-top:14px}
 .annotation{font-size:.98rem;line-height:1.48;display:flex;align-items:flex-start;gap:10px;margin-top:20px}
 .annotation .icon{margin-top:1px;color:var(--blue)}
 .columns{display:grid;grid-template-columns:34% 1fr;align-items:start;gap:clamp(44px,7vw,98px);margin-top:46px;padding-top:40px;border-top:1px solid var(--line)}
@@ -266,6 +266,7 @@ footer .text-btn{font-size:.95rem}
 #steps{counter-reset:trin;list-style:none;padding:0;margin-top:25px}
 #steps li{position:relative;counter-increment:trin;padding:1px 0 0 48px;line-height:1.6;font-size:1.14rem;margin-bottom:25px}
 #steps li:before{content:counter(trin);display:grid;place-items:center;position:absolute;top:0;left:0;background:var(--pale);color:var(--blue);height:34px;width:34px;border-radius:50%;font-weight:700;line-height:1;font-size:1rem}
+@media screen{#steps li[aria-current="step"]:before{color:white;background:var(--blue)}}
 .note{line-height:1.6;margin:30px 0 0;padding:22px 24px;background:var(--paper);border-radius:10px}
 .note+.note{margin-top:15px}
 .note h3{font-family:var(--display);font-size:1.32rem;letter-spacing:-.03em}
@@ -291,7 +292,7 @@ footer .text-btn{font-size:.95rem}
 .basket-group .icon-button{color:var(--muted)}
 .shopping .line{padding-block:13px}
 
-/* Dialoger og trinvisning */
+/* Dialoger */
 body:has(dialog[open]){overflow:hidden}
 dialog{color:var(--ink);border:none;width:min(520px,calc(100% - 34px));border-radius:18px;padding:28px 30px 30px;max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
 dialog::backdrop{background:rgb(8 19 48 / .42)}
@@ -312,22 +313,6 @@ legend,.field{display:block;font-weight:700;padding:0;margin:0}
 .choice input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
 .field .textbox,.field .hint{display:block;margin-top:8px}
 #filters .tick{font-size:1rem;font-weight:700}
-dialog.cooking[open]{display:flex;flex-direction:column;width:min(710px,calc(100% - 34px));height:min(78dvh,650px);padding:0}
-.cooking .dialog-heading{margin:0;padding:26px 32px 0}
-.cooking h2{font-size:1.5rem}
-.cook-main{overflow-y:auto;flex:1;padding:26px 32px}
-#progress{display:flex;gap:6px;margin-bottom:30px}
-#progress i{height:5px;border-radius:4px;flex:1;background:#e8eaf0}
-#progress i.passed{background:var(--blue)}
-#instruction strong{color:var(--blue)}
-#instruction p{font-size:clamp(1.45rem,3vw,2rem);line-height:1.37;margin:11px 0 24px;letter-spacing:-.014em}
-#instruction small{display:block;font-size:.94rem;line-height:1.5;color:var(--muted);margin:18px 0}
-#cook-items{margin:20px 0}
-#cook-items summary{padding:10px 0;color:var(--blue);font-weight:700;cursor:pointer}
-#cook-items h3{margin:14px 0 6px}
-#cook-items p+p{margin-top:5px}
-.cook-actions{padding:19px 32px;border-top:1px solid var(--line)}
-.cook-actions .btn{min-width:145px}
 .toast{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translate(-50%,8px);padding:13px 22px;max-width:90vw;width:max-content;background:var(--ink);color:#fff;font-weight:700;line-height:1.4;border-radius:11px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:4}
 .toast.shown{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){
@@ -349,7 +334,7 @@ dialog.cooking[open]{display:flex;flex-direction:column;width:min(710px,calc(100
   .detail-intro{padding:23px 0 0}
   .detail-intro h1{font-size:clamp(32px,8.5vw,44px)}
   .details-meta{margin-top:16px;gap:9px 18px}
-  .detail-intro .btn{width:100%;margin-top:22px}
+  #plan-dish{margin-top:8px}
   .columns,.method{margin-top:27px;padding-top:25px}
   .stepper{max-width:none;margin-top:16px}
   .method{border-top:1px solid var(--line)}
@@ -364,15 +349,9 @@ dialog.cooking[open]{display:flex;flex-direction:column;width:min(710px,calc(100
   .shopping h1{font-size:clamp(25px,7.7vw,38px)}
 }
 @media(max-width:595px){
-  dialog:not(.cooking){margin:auto 0 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding:23px 20px max(24px,env(safe-area-inset-bottom))}
+  dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding:23px 20px max(24px,env(safe-area-inset-bottom))}
   .dialog-heading h2{font-size:1.55rem}
   .dialog-actions .btn{padding-inline:16px}
-  dialog.cooking[open]{width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100dvh;border-radius:0}
-  .cooking .dialog-heading{padding:max(23px,env(safe-area-inset-top)) 20px 0}
-  .cooking h2{font-size:1.37rem}
-  .cook-main{padding:22px 20px}
-  .cook-actions{padding:15px 20px max(18px,env(safe-area-inset-bottom))}
-  .cook-actions .btn{min-width:0;flex:1;padding-inline:10px}
   .new-item{gap:6px}
   .new-item input{padding-inline:13px}
   .new-item .btn{padding:10px 15px;gap:6px}

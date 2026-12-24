@@ -190,11 +190,11 @@ const Menu = (() => {
         return `<li class="event ${a.type}">
             <span class="time">${label}${start(a)<0?"<small>Dagen før</small>":""}</span>
             <label class="tick"><input type="checkbox" data-phase="${i}" aria-label="Afslut ${esc(a.tekst)}" ${gjort.has(i)?"checked":""}></label>
-            <button type="button" class="event-action" data-instruction="${i}">
+            <a class="event-action" href="#/opskrift/${a.id}?trin=${a.trin+1}">
               <strong>${esc(a.tekst)}</strong>
               <span>${esc(r.short||r.title)}${tidsrum?" · "+tidsrum:""}</span>
               ${icon("go")}
-            </button>
+            </a>
           </li>`;
       };
       const foerste=aktiviteter[0];
@@ -215,10 +215,6 @@ const Menu = (() => {
       $$("[data-phase]").forEach(box=>box.onchange=()=>{
         if(box.checked)gjort.add(+box.dataset.phase);else gjort.delete(+box.dataset.phase);
         husk();
-      });
-      $$("[data-instruction]").forEach(btn=>btn.onclick=()=>{
-        const a=aktiviteter[+btn.dataset.instruction];
-        startCooking(byId.get(a.id),a.trin,1);
       });
     }
     tegn();
