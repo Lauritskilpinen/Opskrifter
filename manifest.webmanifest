@@ -1,7 +1,7 @@
 {
   "name": "Lones opskrifter",
   "short_name": "Lones opskrifter",
-  "description": "Lone har samlet på opskrifter i 40 år. Her er 35 fra bogen, kortene og udklippene.",
+  "description": "40 år i én kogebog. Søg blandt 35 opskrifter, tilpas portionerne og lav en indkøbsliste.",
   "lang": "da",
   "start_url": "./",
   "scope": "./",

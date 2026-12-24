@@ -57,7 +57,6 @@ let layout = get("visning","grid");
 let isFavs, current, factor, filters, shown, lastRandom;
 const panel = $("#panel"), page = $("#page"), search = $("#query");
 const siteName = document.title;
-$$("[data-count]").forEach(el=>{el.textContent=recipes.length});
 const emptyFilters = () => ({q:"",kategori:"",tid:"",uden:"",komplet:false,sorter:""});
 function duration(minutes) {
   if (minutes===172800) return "4 mdr.";
@@ -228,9 +227,8 @@ $("#filter").onclick=()=>{
   };
 };
 $("#about").onclick=()=>openPanel("Om opskrifterne",`<div class="prose">
-  <p>I 40 år har Lone samlet på opskrifter. Her finder du ${recipes.length} af dem. <a class="text-btn" href="#/historien">Læs historien bag ${icon("go")}</a></p>
   <p>Vi har bevaret målene, delt opskrifterne op i trin og markeret de steder, hvor noget manglede. Supplerende kilder står ved den enkelte opskrift.</p>
-  <p>De to noter på historiesiden er tegnet efter originalerne. Illustrationerne og madbillederne er AI-genererede. Madbillederne viser forslag til servering.</p>
+  <p>Illustrationerne og madbillederne er AI-genererede. Madbillederne viser forslag til servering.</p>
   <p>Tiderne er vejledende og bygger på et skøn, når den samlede tid ikke fremgår af opskriften. Tidsplanen gælder én grundportion af hver ret og tager højde for én kok og én ovn. Et menulink deler kun retter og spisetid.</p>
   <p>Favoritter, indkøbsliste, råvarer, menu og køkkenure gemmes i denne browser. Hold siden åben for at få besked fra et ur. Tryk på uret for at slå lyd til.</p>
 </div>`);
@@ -267,7 +265,7 @@ function displayRecipe(r){
   const oven = warming(r);
   const related=(r.related||[]).map(id=>byId.get(id)).filter(Boolean);
   const from=history.state?.from?.split("?")[0];
-  const back=({"#/favoritter":"Favoritter","#/indkoeb":"Indkøbsliste","#/menu":"Tidsplan","#/koeleskab":"Køleskab","#/historien":"Historien bag"})[from] || (from?.startsWith("#/opskrift/")?"Tilbage":"Opskrifter");
+  const back=({"#/favoritter":"Favoritter","#/indkoeb":"Indkøbsliste","#/menu":"Tidsplan","#/koeleskab":"Køleskab"})[from] || (from?.startsWith("#/opskrift/")?"Tilbage":"Opskrifter");
   page.innerHTML=`<div class="detail">
     <div class="detail-bar"><button class="text-btn" data-back>${icon("back")}${back}</button>
       <div class="detail-actions">${likeButton(r,true)}<button class="text-btn" data-share aria-label="Del opskrift">${icon("share")}<span>Del</span></button><button class="text-btn" data-print aria-label="Udskriv opskrift">${icon("print")}<span>Udskriv</span></button></div>
@@ -467,16 +465,15 @@ function route() {
   const [path,query]=(location.hash||"#/").split("?");
   isFavs=path==="#/favoritter";
   const list=path==="#/indkoeb";
-  const story=path==="#/historien";
   const fridge=path==="#/koeleskab",menu=path==="#/menu";
   current=path.startsWith("#/opskrift/")?byId.get(path.slice(11)):null;
-  const browse=!story&&!list&&!current&&!fridge&&!menu;
-  const active=story?null:list?"list":(isFavs?"favs":"all");
+  const browse=!list&&!current&&!fridge&&!menu;
+  const active=list?"list":(isFavs?"favs":"all");
   $$("[data-section]").forEach(el=>{
     if(el.dataset.section===active)el.setAttribute("aria-current","page");
     else el.removeAttribute("aria-current");
   });
-  page.hidden=browse||story;$("#browse").hidden=!browse;$("#story").hidden=!story;
+  page.hidden=browse;$("#browse").hidden=!browse;
   page.innerHTML="";
   if(current) {
     factor=history.state?.factor || (history.state?.from==="#/indkoeb"?(basket.find(g=>g.id===current.id)?.factor||1):1);
@@ -484,8 +481,11 @@ function route() {
   } else if(list)displayBasket();
   else if(fridge)Koeleskab.vis();
   else if(menu)Menu.vis(new URLSearchParams(query));
-  else if(browse)buildBrowse(new URLSearchParams(query));
-  const title=story?"Historien bag":fridge?"Tøm køleskabet":menu?"Planlæg måltidet":list?"Indkøbsliste":current?.title||(isFavs?"Favoritter":"");
+  else {
+    buildBrowse(new URLSearchParams(query));
+    if(!isFavs && path!=="#/" && path.startsWith("#/"))updateBrowseUrl();
+  }
+  const title=fridge?"Tøm køleskabet":menu?"Planlæg måltidet":list?"Indkøbsliste":current?.title||(isFavs?"Favoritter":"");
   document.title=title?title+" · "+siteName:siteName;
   const step=current && $('#steps [aria-current="step"]');
   (step||$("#indhold")).focus({preventScroll:true});
@@ -513,7 +513,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.like)toggleFav(b.dataset.like);
   if(b.hasAttribute("data-reset"))reset();
   if(b.hasAttribute("data-print"))window.print();
-  if(b.hasAttribute("data-share"))share(current?.title||"Historien bag",location.href,true);
+  if(b.hasAttribute("data-share")&&current)share(current.title,location.href,true);
 });
 window.addEventListener("storage",e=>{
   if(e.key==="kogebog.favoritter"){
