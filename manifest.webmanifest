@@ -1,6 +1,7 @@
 {
-  "name": "Kogebogen",
-  "short_name": "Kogebogen",
+  "name": "Lones opskrifter",
+  "short_name": "Lones opskrifter",
+  "description": "Lone har samlet på opskrifter i 40 år. Her er 35 fra bogen, kortene og udklippene.",
   "lang": "da",
   "start_url": "./",
   "scope": "./",

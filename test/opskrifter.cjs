@@ -20,5 +20,15 @@ const scope = {registration:{scope:"https://example.org/Opskrifter/"},addEventLi
 const sw = fs.readFileSync(path.join(root,"sw.js"),"utf8");
 const files = vm.runInNewContext(code+"\n"+sw+"\npaths",{self:scope,importScripts(){}});
 files.forEach(name=>assert(fs.existsSync(path.join(root,name)),name));
+const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+const app=JSON.parse(fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8"));
+assert(html.includes(`<title>${app.name}</title>`));
+assert(html.includes(`property="og:title" content="${app.name}"`));
+const preview=new URL(html.match(/property="og:image" content="([^"]+)"/)[1]);
+assert(fs.statSync(path.join(root,preview.pathname.slice("/Opskrifter/".length))).size>0);
+for(const [,id] of html.matchAll(/href="#\/opskrift\/([^"]+)"/g))assert(ids.has(id),id);
+for(const [,name] of html.matchAll(/(?:src|href)="([^"#]+\.(?:js|css|svg|png|webp|woff|webmanifest))"/g)){
+  assert(files.includes("./"+name),"Mangler offline: "+name);
+}
 console.log("Alle billeder, offlinefiler og interne henvisninger er på plads.");
 console.log(recipes.length,"opskrifter,",recipes.filter(r=>r.missing).length,"med åbne spørgsmål.");

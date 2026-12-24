@@ -1,6 +1,8 @@
-# [Kogebogen](https://lauritskilpinen.github.io/Opskrifter/)
+# [Lones opskrifter](https://lauritskilpinen.github.io/Opskrifter/)
 
-En dansk kogebog med 35 opskrifter fra en håndskrevet bog, opskriftskort og udklip. Søg efter flere ingredienser på én gang, vælg kategori, udelad råvarer eller sæt en grænse for tilberedningstiden. Terningen vælger en komplet opskrift blandt de viste.
+I 40 år har Lone samlet på opskrifter. Her er 35 fra hendes håndskrevne bog, gule opskriftskort og udklip. [Læs historien bag samlingen](https://lauritskilpinen.github.io/Opskrifter/#/historien) og find den lille røde bradepande.
+
+Søg efter flere ingredienser på én gang, vælg kategori, udelad råvarer eller sæt en grænse for tilberedningstiden. Terningen vælger en komplet opskrift blandt de viste.
 
 ## I køkkenet
 
@@ -35,4 +37,4 @@ Tilføj nye råvarer og stavemåder i `raavarer.js`. I `tidsplan.js` angives akt
 
 ## Kilder
 
-Opskrifterne er renskrevet og redigeret til trin. Kilden står på hver opskrift. Supplerende kilder, usikre mål og manglende trin er markeret. Tilberedningstider uden en angivet samlet tid er skøn. Billederne er AI-genererede serveringsforslag. De originale fotografier er udeladt. Skrifterne Fraunces og DM Sans er med under SIL Open Font License i `assets/skrift/`.
+Opskrifterne er renskrevet og redigeret til trin. Kilden står på hver opskrift. Supplerende kilder, usikre mål og manglende trin er markeret. Tilberedningstider uden en angivet samlet tid er skøn. Madbillederne er AI-genererede serveringsforslag. Illustrationerne af bogen og bradepanden er AI-genererede. Noterne på historiesiden er tegnet efter originalerne. De originale fotografier er udeladt. Skrifterne Fraunces og DM Sans er med under SIL Open Font License i `assets/skrift/`.

@@ -4,8 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fffbef">
-  <meta name="description" content="35 opskrifter fra håndskrevne sider, opskriftskort og udklip. Find en ret, tilpas mængderne og saml din indkøbsliste.">
-  <title>Kogebogen</title>
+  <title>Lones opskrifter</title>
+  <meta name="description" content="I 40 år har Lone samlet på opskrifter. Her er 35 fra hendes håndskrevne bog, gule opskriftskort og udklip. Find en ret, tilpas portionerne og lav en indkøbsliste.">
+  <meta name="apple-mobile-web-app-title" content="Lones opskrifter">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:site_name" content="Lones opskrifter">
+  <meta property="og:title" content="Lones opskrifter">
+  <meta property="og:description" content="Fra Ruths klejner til Mosters paella. Gå på opdagelse i 35 opskrifter, som Lone har samlet gennem 40 år.">
+  <meta property="og:image" content="https://lauritskilpinen.github.io/Opskrifter/assets/lones-opskrifter.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lones opskrifter. 40 år i én kogebog, med gule opskriftskort og den lille røde bradepande.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/bog.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/bog-180.png">
   <link rel="preload" href="assets/skrift/fraunces.woff" as="font" type="font/woff" crossorigin>
@@ -13,6 +24,7 @@
   <link rel="stylesheet" href="stil.css">
   <link rel="stylesheet" href="koekken.css">
   <link rel="stylesheet" href="ure.css">
+  <link rel="stylesheet" href="samling.css">
   <link rel="manifest" href="manifest.webmanifest">
   <script defer src="opskrifter.js"></script>
   <script defer src="maengder.js"></script>
@@ -27,7 +39,7 @@
   <a class="skip" href="#indhold">Gå til indhold</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" href="#/" data-home><img alt="" width="43" height="39" src="assets/bog.svg">Kogebogen</a>
+      <a class="brand" href="#/" data-home><img alt="" width="43" height="39" src="assets/bog.svg"><span>Lones opskrifter</span></a>
       <nav aria-label="Hovedmenu">
         <a href="#/" data-home data-section="all">Opskrifter</a>
         <a href="#/favoritter" data-section="favs"><i data-icon="heart"></i>Favoritter</a>
@@ -39,9 +51,16 @@
     <section id="browse" hidden>
       <div class="cover">
         <div class="wrap spread">
-          <img class="drawing left" src="assets/tomater.webp" width="645" height="449" alt="">
+          <img class="drawing left" src="assets/haandbog.webp" width="660" height="464" alt="">
           <div class="cover-text">
-            <h1 id="cover-title">Hvad skal vi lave?</h1>
+            <div id="intro">
+              <h1 id="cover-title"><span class="ink">40 år</span> i én kogebog</h1>
+              <p class="byline">
+                <span>Fra Ruths klejner til Mosters paella.</span>
+                <a href="#/historien">Læs historien <i data-icon="go"></i></a>
+              </p>
+            </div>
+            <h1 id="favs-title" hidden>Mine favoritter</h1>
             <form class="search" role="search" aria-label="Find opskrifter">
               <i data-icon="search"></i>
               <input aria-label="Søg på ret eller ingrediens" type="search" placeholder="Søg på ret eller ingrediens…" autocapitalize="off" autocomplete="off" enterkeyhint="search" id="query">
@@ -52,7 +71,7 @@
               <a class="text-btn" href="#/menu"><i data-icon="serve"></i>Planlæg måltidet</a>
             </div>
           </div>
-          <img class="drawing right" src="assets/skaal.webp" width="680" height="492" alt="">
+          <img class="drawing right" src="assets/bradepande.webp" width="720" height="442" alt="">
         </div>
       </div>
       <div class="wrap shelf">
@@ -70,11 +89,43 @@
       </div>
     </section>
     <section class="wrap" id="page" hidden></section>
+    <article id="story" class="wrap" hidden>
+      <div class="detail-bar">
+        <button class="text-btn" data-back><i data-icon="back"></i>Tilbage</button>
+        <button class="text-btn" data-share><i data-icon="share"></i>Del historien</button>
+      </div>
+      <div class="story-spread">
+        <div class="story-copy">
+          <h1>Historien bag<br><span class="ink">Lones</span> opskrifter</h1>
+          <p>I 40 år har Lone samlet på opskrifter. Her er <span data-count></span> af dem, skrevet med blå kuglepen, gemt på gule kort eller klippet ud af blade.</p>
+          <p>I den linjerede bog står <a href="#/opskrift/ruths-klejner">Ruths klejner</a> med »stor portion« i parentes. <a href="#/opskrift/mosters-paella">Mosters paella fra Torremolinos</a> har også fået en rød streg under sig.</p>
+          <p>På det gule kort med bostonkagen er der lige plads til »Husk Staniol«. Og nederst på siden med chokoladekagen står der, hvilken form der passer til en halv portion. Ingen mål i centimeter. Bare »lille rød bradepande«.</p>
+        </div>
+        <div class="keepsakes">
+          <a class="leaf" href="#/opskrift/kagen-du-ved-nok" aria-label="Kagen du ved nok! En halv portion passer til den lille røde bradepande. Se opskriften.">
+            <img class="ink-title" src="assets/kagetitel.svg" width="464" height="65" alt="Kagen du ved nok!">
+            <img class="ink-note" src="assets/bradepandenote.svg" width="452" height="108" alt="½ portion = lille rød bradepande.">
+            <img class="tin" src="assets/bradepande.webp" width="720" height="442" alt="">
+            <span class="paper-link">Se opskrift <i data-icon="go"></i></span>
+          </a>
+          <a class="clipping" href="#/opskrift/bostonkage" aria-label="Bostonkage med kanel. Husk stanniol. Se opskriften.">
+            <span class="card-title">Bostonkage med kanel</span>
+            <span class="card-time"><i data-icon="oven"></i>200 °C <i data-icon="clock"></i>Ca. 30 min. i ovnen</span>
+            <img src="assets/staniol.svg" width="222" height="54" alt="Husk Staniol">
+            <span class="paper-link">Se opskrift <i data-icon="go"></i></span>
+          </a>
+        </div>
+        <a href="#/" class="btn all-link">Se alle opskrifter <i data-icon="go"></i></a>
+      </div>
+    </article>
   </main>
-  <noscript>Slå JavaScript til for at åbne kogebogen.</noscript>
+  <noscript>Slå JavaScript til for at åbne Lones opskrifter.</noscript>
   <footer>
     <div class="wrap footer-inner">
-      <button class="text-btn" id="about">Om opskrifterne</button>
+      <div class="book-links">
+        <a class="text-btn" href="#/historien">Historien bag</a>
+        <button class="text-btn" id="about">Om opskrifterne</button>
+      </div>
       <button class="text-btn" id="top">Til toppen <i data-icon="up"></i></button>
     </div>
   </footer>
